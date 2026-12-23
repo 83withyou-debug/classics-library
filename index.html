@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고전의 서재</title>
+<meta name="claude:search" content="고전을 삽화 요약본으로 읽고 생각을 기록하는 온라인 독서 서재입니다. 세계문학, 서양철학, 동양고전, 신학 네 서가에서 책을 골라 읽고, 소리 내어 읽어주기와 글자 크기 조절을 쓰며, 책마다 준비된 질문에 답을 적어 저장합니다. 흰 바탕에 검은 큰 글자와 주홍 포인트, 얇은 세로 격자선 위에 책 표지가 서가처럼 놓인 독서 앱입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:light-dark(#FFFFFF,#111111);--card:light-dark(#FFFFFF,#181818);--ink:light-dark(#111111,#F2F2F2);--muted:light-dark(#666666,#A8A8A8);--line:light-dark(#E2E2E2,#2E2E2E);--strong:light-dark(#111111,#F2F2F2);--green:light-dark(#111111,#F2F2F2);--gold:light-dark(#111111,#F2F2F2);--navy:light-dark(#111111,#F2F2F2);--onnavy:light-dark(#FFFFFF,#111111);--accent:#F0643A;--field:light-dark(#F4F4F2,#1E1E1E);--grid:rgba(240,100,58,.22)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light only}html,body{background:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',sans-serif;overflow-x:clip;word-break:keep-all}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 64px;position:relative}
+.lbl{font:600 13px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;letter-spacing:.02em;margin:0}
+.grid4{position:absolute;inset:0 24px;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none;z-index:0}.grid4 i{border-left:1px solid var(--grid)}.grid4 i:last-child{border-right:1px solid var(--grid)}
+#shelf,#reader,.top,.hero{position:relative;z-index:1}
+@media(max-width:600px){.grid4{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;justify-content:flex-end;padding:18px 0 10px}
+.top{justify-content:space-between;align-items:center;padding:22px 0 0}
+.pill{display:inline-flex;align-items:stretch;border:0;background:none;padding:0;min-height:44px;font:600 14px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:#111}
+.pill span{display:flex;align-items:center;padding:0 18px;background:var(--accent)}.pill b{display:flex;align-items:center;padding:0 14px;background:#111;color:#fff}
+.hero{padding:48px 0 12px;border-bottom:1px solid var(--strong)}
+.hero h1{margin:0;font:900 clamp(56px,13vw,156px)/1 'Noto Sans KR',sans-serif;letter-spacing:-.065em}
+.hero .hrow{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px;align-items:flex-end}
+.motto{margin:0;font-size:17px;color:var(--muted)}
+.homebtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--strong);color:var(--ink);text-decoration:none;font:600 14px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;transition:background .25s,color .25s}.homebtn:hover{background:var(--strong);color:var(--bg)}
+@media(max-width:600px){.hide-s{display:none}}
+.hero{margin:24px calc(50% - 50vw) 0;padding:150px max(24px,calc(50vw - 566px)) 40px;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;background:#151515;color:#fff;overflow:hidden;border-bottom:0}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;z-index:0;animation:kb 18s ease-out both}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(17,17,17,.75) 0%,rgba(17,17,17,.35) 45%,rgba(17,17,17,0) 70%),linear-gradient(0deg,rgba(17,17,17,.7) 0%,rgba(17,17,17,0) 45%)}
+.hero>*:not(.bg):not(picture){position:relative;z-index:2}
+.hero .motto{color:#E6E6E6}.hero .lbl{color:#fff}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+@media(max-width:600px){.hero{min-height:620px;padding-top:64px;justify-content:flex-start}.hero .bg{object-position:center bottom}.hero::before{background:linear-gradient(180deg,rgba(17,17,17,.55) 0%,rgba(17,17,17,0) 45%,rgba(17,17,17,0) 80%,rgba(17,17,17,.35) 100%)}}
+
+</style>
+<div class="wrap">
+
+<div class="top"><a class="homebtn" href="https://theclassicslibrary.vercel.app"><span aria-hidden="true">←</span> 홈페이지</a><div style="display:flex;gap:10px;align-items:center"><p class="lbl hide-s">[ THE CLASSICS LIBRARY ]</p><button class="pill" id="guideBtn" type="button"><span>서재 안내</span><b aria-hidden="true">→</b></button></div></div>
+<header class="hero">
+<picture><source media="(max-width:600px)" srcset="img/hero-rome-m.jpg"><img class="bg" src="img/hero-rome.jpg" alt="" aria-hidden="true"></picture>
+<h1>고전의 서재</h1>
+<div class="hrow"><p class="motto">읽고, 사유하고, 삶의 진리를 탐구하다.</p><p class="lbl">[ 讀書 · 思惟 · 眞理 ]</p></div>
+</header>
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px 56px;padding:64px 0 56px;border-bottom:1px solid var(--line)}
+.intro h2{margin:12px 0 0;font:800 clamp(26px,3.4vw,38px)/1.3 'Noto Sans KR',sans-serif;letter-spacing:-.04em}
+.intro .itext p{margin:0 0 16px;font-size:17px;line-height:1.85;color:#333}
+.ifeat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid #111}
+.ifeat div{padding:18px 18px 0 0}.ifeat b{display:block;font:700 15px 'Noto Sans KR',sans-serif;margin:8px 0 6px}.ifeat span{font-size:14px;color:#666;line-height:1.7}
+.ifeat i{font:600 12px 'Plus Jakarta Sans',sans-serif;font-style:normal;color:var(--accent)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);padding:44px 0 40px}.ifeat{grid-template-columns:minmax(0,1fr)}.ifeat div{padding:16px 0;border-bottom:1px solid var(--line)}}
+</style>
+<section class="intro" aria-labelledby="introT">
+<div><p class="lbl">[ ABOUT THE LIBRARY ]</p><h2 id="introT">고전 앞에 머물며<br>읽고, 사유하는 곳</h2></div>
+<div class="itext">
+<p>고전에는 인간과 삶에 대한 오래된 질문이 담겨 있습니다. 고전의 서재는 그 질문을 혼자가 아니라 함께 읽어 가도록 만든 온라인 독서 공간입니다.</p>
+<p>세계문학, 서양철학, 동양고전, 신학 네 개의 서가에 32권의 고전과 성경 66권을 담았습니다. 모든 책은 원작의 핵심을 삽화와 함께 풀어 쓴 요약본이라, 고전이 처음인 분도 부담 없이 시작할 수 있습니다.</p>
+<div class="ifeat">
+<div><i>01</i><b>삽화 요약본</b><span>원작의 흐름과 핵심 문장을 그림과 함께 짧게 읽습니다.</span></div>
+<div><i>02</i><b>소리 내어 읽기</b><span>읽어주기와 글자 크기 조절로 편하게 읽습니다.</span></div>
+<div><i>03</i><b>독서지도사 연계</b><span>잠긴 책은 독서지도사님을 통해 받은 비밀번호로 엽니다.</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.tabs{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--line);margin:0 0 8px;background:var(--bg)}
+.tabs button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:12px 14px;font-size:17px;color:var(--muted);min-height:48px}
+.tabs button{font-size:16px}.tabs button[aria-selected=true]{color:var(--ink);border-bottom:2px solid var(--accent);font-weight:700}
+h2.cat{font:800 clamp(30px,5vw,44px)/1.15 'Noto Sans KR',sans-serif;letter-spacing:-.04em;color:var(--ink);margin:8px 0 26px}.catlbl{margin-top:56px}
+h3.sub{font:600 14px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--ink);margin:30px 0 14px;padding-top:12px;border-top:1px solid var(--strong)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+@media(max-width:520px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}}
+.book{display:flex;flex-direction:column;gap:4px}
+.cover{position:relative}
+.lockb{position:absolute;top:auto;bottom:8px;right:8px;z-index:3;width:22px;height:22px;background:#111;color:#fff;outline:1.5px solid #fff;display:flex;align-items:center;justify-content:center}
+.cover.locked .page img,.cover.locked .page .orn{opacity:.45}
+.cover{all:unset;cursor:pointer;display:block;position:relative;aspect-ratio:3/4;padding:0;transition:transform .35s,box-shadow .35s;box-shadow:0 1px 2px rgba(0,0,0,.08),0 10px 24px -12px rgba(0,0,0,.28);overflow:hidden}
+.cover::after{content:'';position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,rgba(0,0,0,.14),rgba(0,0,0,0));pointer-events:none;z-index:2}
+.cover .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover.locked .cimg{filter:grayscale(.6) brightness(.8)}
+@media (hover:hover){.cover:hover{transform:translateY(-6px);box-shadow:0 2px 4px rgba(0,0,0,.08),0 22px 34px -14px rgba(0,0,0,.35)}}
+.cover:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.page{height:100%;background:#F5F3EF;color:#111;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12% 8%;text-align:center;overflow:hidden}
+.page b{font:700 clamp(11px,2.6vw,15px)/1.35 'Noto Serif KR',serif}
+.page img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.page small{font-size:clamp(8px,1.8vw,10px);color:#666}
+.page .orn{color:#F0643A;font-size:20px}
+.btitle{margin:10px 0 0;font-size:16px;line-height:1.4;font-weight:700;min-height:2.8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.catdesc{margin:-6px 0 28px;max-width:640px;font-size:16px;line-height:1.7;color:var(--muted)}
+.borig{margin:2px 0 4px;font:500 italic 12px/1.4 'Plus Jakarta Sans','Noto Serif KR',serif;color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsum{margin:8px 0 2px;font-size:13px;line-height:1.6;color:#6B6B6B;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;transition:color .3s}
+@media (hover:hover){.book:hover .bsum{color:#222}}
+@media (max-width:760px){.bsum{display:none}}
+.bauthor{all:unset;cursor:pointer;display:block;max-width:100%;font-size:14px;line-height:1.5;height:1.5em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmeta{font-size:13px;line-height:1.5;color:var(--muted);min-height:32px;display:flex;align-items:center}
+.lockline{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);min-height:32px;border-bottom:1px solid var(--accent);align-self:flex-start}
+.lockline:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.unlock{align-self:flex-start;background:var(--navy);color:var(--onnavy);border:0;border-radius:0;padding:8px 12px;font-size:14px;min-height:40px}
+details.bible{border-top:1px solid var(--strong);background:var(--card);margin:0}details.bible:last-of-type{border-bottom:1px solid var(--strong)}
+details.bible summary{padding:22px 4px;cursor:pointer;font-size:20px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;padding:0 18px 18px}
+.bgroup{padding:16px;background:var(--field)}
+.bgroup p{margin:0 0 6px;font-weight:600}
+.bgroup span{display:inline-block;font-size:13px;color:var(--muted);margin:0 8px 2px 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:44px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.tools button,.tools label{border:1px solid var(--strong);border-radius:0;background:var(--card);padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-size:15px}
+</style>
+<main id="shelf">
+<div class="tabs" role="tablist" aria-label="서가" id="tabs"></div>
+<div id="shelves"></div>
+<div class="tools">
+<button type="button" id="backupBtn" hidden style="display:none">백업</button>
+<label hidden style="display:none">복원<input type="file" id="restoreInput" accept="application/json,.json" hidden></label>
+<button type="button" id="mineBtn" hidden style="display:none">나의 대질문 모음</button>
+<a href="https://theclassicslibrary.vercel.app" style="border:1px solid var(--strong);padding:10px 18px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink);font-size:15px">고전의 서재 홈페이지</a>
+</div>
+</main>
+
+<style>
+#reader[hidden],#shelf[hidden]{display:none}
+.rhead{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;margin:20px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);text-align:center}
+.home{width:44px;height:44px;border:1px solid var(--strong);background:var(--card);border-radius:0;display:flex;align-items:center;justify-content:center}
+.rhead strong{display:block;font-size:19px}
+.rhead span{font-size:14px;color:var(--muted)}
+.rtabs{display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.rtabs button{background:none;border:0;padding:12px 10px;font-size:17px;color:var(--muted);min-height:48px}
+.rtabs button[aria-selected=true]{background:none;color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--accent)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ib{width:44px;height:44px;border:1px solid var(--strong);background:var(--card);border-radius:0;display:inline-flex;align-items:center;justify-content:center}
+.ib.on{background:var(--accent);color:#111;border-color:var(--accent)}
+.bar select{height:44px;border:1px solid var(--strong);background:var(--card);border-radius:0;padding:0 8px;font-size:16px}
+.bar .pct{min-width:48px;text-align:center;font-size:14px}
+.bar .sp{flex:1}
+.reading{max-width:720px;margin:0 auto;padding:28px 0 8px}
+.reading h2{font:800 1.7em/1.25 'Noto Sans KR',sans-serif;letter-spacing:-.04em;color:var(--ink);text-align:center;margin:0 0 18px}
+.reading .sub{text-align:center;color:var(--gold);margin:-8px 0 18px}
+.reading img{display:block;width:100%;border-radius:0;margin:0 auto 22px;background:var(--field)}
+.reading p{margin:0 0 1em;font-size:1em;line-height:1.95;font-family:'Noto Serif KR',serif}
+.reading.cov{text-align:center}
+.reading.cov h2{font-size:2.1em}
+.reading.cov p{text-align:center;font-size:1.2em}
+.full{display:block;width:100%;border:1px solid var(--line);background:#fff}
+.nav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line)}
+.nav button{border:1px solid var(--strong);background:var(--card);padding:10px 16px;min-height:44px;border-radius:0}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav span{min-width:70px;text-align:center;color:var(--muted)}
+.empty{text-align:center;padding:60px 10px;color:var(--muted)}
+.think h2{font:800 32px 'Noto Sans KR',sans-serif;letter-spacing:-.04em;color:var(--ink);margin:32px 0 8px}
+.q{margin:22px 0}
+.q p{margin:0 0 8px}
+.q p{font-weight:500}.q textarea{width:100%;min-height:110px;border:1px solid var(--strong);border-radius:0;background:var(--card);padding:12px;font-size:16px;line-height:1.7;resize:vertical}
+.q input{width:100%;border:1px solid var(--accent);background:var(--card);padding:10px;font-size:16px;margin-bottom:8px}
+.qa{display:flex;gap:4px}
+.qa button,.ghost{background:none;border:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:8px 10px;min-height:40px}
+.save{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0 6px}
+.save button{border:1px solid var(--strong);background:var(--card);padding:10px 16px;min-height:44px;border-radius:0}.save button.dl{background:var(--accent);color:#111;border-color:var(--accent)}
+.save small{color:var(--muted)}
+</style>
+<section id="reader" hidden aria-live="polite"></section>
+</div>
+
+<style>
+dialog{border:1px solid var(--strong);border-radius:0;box-shadow:none;background:var(--card);color:var(--ink);padding:0;max-width:min(640px,92vw);width:100%;max-height:86vh}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card)}
+.dh h2{margin:0;font:800 22px 'Noto Sans KR',sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.db{padding:18px 20px 22px;overflow:auto}
+.db h3{font:600 14px 'Plus Jakarta Sans','Noto Sans KR',sans-serif;color:var(--ink);margin:22px 0 8px}
+.db ul{padding-left:18px;margin:0}
+.db li{margin:4px 0}
+.pw{width:100%;font-size:22px;letter-spacing:.3em;text-align:center;padding:12px;border:1px solid var(--strong);border-radius:0;background:var(--field);margin:12px 0 6px}
+.err{color:#B3261E;min-height:1.4em;font-size:14px;margin:0}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.row button{border:1px solid var(--strong);background:var(--card);padding:10px 18px;min-height:44px;border-radius:0}
+.row .pri{background:var(--accent);color:#111;border-color:var(--accent)}
+.mine-book{border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.mine-book p{margin:6px 0}
+.mine-book .a{white-space:pre-wrap;color:var(--muted);padding-left:12px;border-left:2px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+.toast.show{opacity:1}
+</style>
+<dialog id="guideDlg" aria-labelledby="gT">
+<div class="dh"><h2 id="gT">서재 안내</h2><button class="ib" data-close type="button" aria-label="닫기">✕</button></div>
+<div class="db">
+<p>고전에는 인간과 삶에 대한 오래된 질문이 담겨 있습니다. 고전의 서재는 그 질문 앞에 머물며 읽고, 생각하고, 나의 언어로 기록하는 곳입니다. 서재의 도서는 원작 완역본이 아니라 삽화가 들어간 요약본입니다.</p>
+<h3>네 개의 서가</h3>
+<ul><li><b>세계문학</b> — 이야기 속 인물의 선택을 따라가며 삶의 의미를 묻습니다.</li><li><b>서양철학</b> — 인간과 삶을 끝까지 따져 묻는 사유의 길을 걷습니다.</li><li><b>동양고전</b> — 사서·오경·제자백가·수양고전의 지혜를 만납니다.</li><li><b>신학</b> — 성경을 통해 인간과 하나님의 관계를 살핍니다.</li></ul>
+<h3>이용 안내</h3>
+<ul><li>⌂ 서재로 — 책을 읽다가 서가로 돌아갑니다.</li><li>▷ 읽어주기 — 소리 내어 읽어 줍니다. 속도는 0.8배부터 1.5배까지 고를 수 있습니다.</li><li>− ＋ 글자 크기 — 읽기 편한 크기로 맞춥니다.</li><li>⇤ 처음 — 책의 첫 쪽으로 돌아갑니다.</li><li>▤ PDF 보기 — 인쇄용 지면 그대로 봅니다.</li><li>◇ 도서 열람 — 잠긴 책은 독서지도사님을 통해 받은 비밀번호로 엽니다.</li></ul>
+</div>
+</dialog>
+<dialog id="lockDlg" aria-labelledby="lT">
+<div class="dh"><h2 id="lT">도서 열람</h2><button class="ib" data-close type="button" aria-label="닫기">✕</button></div>
+<form class="db" id="lockForm">
+<p id="lockName" style="margin:0"></p>
+<label for="pwIn" style="display:block;margin-top:8px;font-size:15px;color:var(--muted)">독서지도사님을 통해 받은 비밀번호를 입력하세요.</label>
+<input class="pw" id="pwIn" inputmode="numeric" autocomplete="off" maxlength="12">
+<p class="err" id="pwErr" role="alert"></p>
+<div class="row"><button type="button" data-close>취소</button><button class="pri" type="submit">잠금 해제</button></div>
+</form>
+</dialog>
+<dialog id="mineDlg" aria-labelledby="mT">
+<div class="dh"><h2 id="mT">나의 대질문 모음</h2><button class="ib" data-close type="button" aria-label="닫기">✕</button></div>
+<div class="db"><div class="save" style="margin-top:0"><button type="button" id="mineCopy">전체 복사하기</button><button type="button" id="mineWord" class="dl">워드로 저장하기</button></div><div id="mineList"></div></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const CATS=[['world','세계문학'],['west','서양철학'],['east','동양고전'],['theo','신학']];
+const DESC={world:'이야기 속 인물의 선택을 따라가며 사람답게 산다는 것의 의미를 묻습니다.',west:'소크라테스부터 니체까지, 인간과 삶을 끝까지 따져 묻는 사유의 길을 걷습니다.',east:'사서·오경·제자백가·수양고전에서 수천 년을 이어 온 동양의 지혜를 만납니다.',theo:'성경 66권을 통해 인간과 하나님, 그리고 삶의 근원을 살핍니다.'};
+const EN={world:'WORLD LITERATURE',west:'WESTERN PHILOSOPHY',east:'EASTERN CLASSICS',theo:'THEOLOGY'};
+const BIBLE=[['구약성경 · 39권',[['모세오경','창세기 출애굽기 레위기 민수기 신명기'],['역사서','여호수아 사사기 룻기 사무엘상 사무엘하 열왕기상 열왕기하 역대상 역대하 에스라 느헤미야 에스더'],['시가서','욥기 시편 잠언 전도서 아가'],['예언서','이사야 예레미야 예레미야애가 에스겔 다니엘 호세아 요엘 아모스 오바댜 요나 미가 나훔 하박국 스바냐 학개 스가랴 말라기']]],['신약성경 · 27권',[['복음서','마태복음 마가복음 누가복음 요한복음'],['역사서','사도행전'],['서신서','로마서 고린도전서 고린도후서 갈라디아서 에베소서 빌립보서 골로새서 데살로니가전서 데살로니가후서 디모데전서 디모데후서 디도서 빌레몬서 히브리서 야고보서 베드로전서 베드로후서 요한일서 요한이서 요한삼서 유다서'],['예언서','요한계시록']]]];
+const FRAMES={world:'#F0643A',west:'#3A3A3A',east:'#111111',theo:'#111111'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K='classicsLib:';
+const load=(k,d)=>{try{const v=localStorage.getItem(K+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(K+k,JSON.stringify(v));return true}catch(e){return false}};
+let CAT=[],CONTENT={},tab='all',st={book:null,view:'read',page:0,mode:'text'};
+let unlocked=load('unlocked',{}),prog=load('progress',{}),fs=load('font',120),rate=load('rate',1);
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200)};
+const open=b=>!b.lock||unlocked[b.id];
+
+/* ---------- shelf ---------- */
+function cover(b,i){
+  const c=CONTENT[b.id],ill=c&&c.pages[0]&&c.pages[0].ill;
+  const lk=!open(b);
+  return `<button class="cover${lk?' locked':''}" data-open="${b.id}" aria-label="${esc(b.title)} ${lk?'잠금 해제하고 열기':'열기'}">${lk?`<span class="lockb"><svg aria-hidden="true" width="11" height="13" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="6" width="10" height="7"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2"/></svg></span>`:''}${b.cover?`<img class="cimg" src="${b.cover}" alt="" loading="lazy">`:`<span class="page"><b>${esc(b.title)}</b>${ill?`<img src="${ill}" alt="" loading="lazy">`:'<span class="orn" aria-hidden="true">❦</span>'}<small>${esc(b.author||'고전의 서재')}</small></span>`}</button>`;
+}
+function card(b,i){
+  const p=prog[b.id];
+  const meta=open(b)?`<span class="bmeta">${CONTENT[b.id]?(p?`이어 읽기 · ${p+1}쪽`:'처음부터 읽기'):'준비 중'}</span>`:`<button class="lockline" type="button" data-lock="${b.id}"><svg aria-hidden="true" width="11" height="13" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="6" width="10" height="7"/><path d="M3.5 6V4a2.5 2.5 0 0 1 5 0v2"/></svg> 비밀번호로 열기</button>`;
+  return `<div class="book">${cover(b,i)}<p class="btitle">${esc(b.title)}</p>${b.orig?`<p class="borig" lang="${b.olang||'en'}">${esc(b.orig)}</p>`:''}<button class="bauthor" type="button" data-open="${b.id}" tabindex="-1">${esc(b.author||'\u00a0')}</button>${b.sum?`<p class="bsum">${esc(b.sum)}</p>`:''}${meta}</div>`;
+}
+function renderShelf(){
+  $('tabs').innerHTML=[['all','전체'],...CATS].map(([k,n])=>`<button role="tab" type="button" aria-selected="${tab===k}" data-tab="${k}">${n}</button>`).join('');
+  let h='',idx=0;
+  for(const [k,n] of CATS){
+    if(tab!=='all'&&tab!==k) continue;
+    h+=`<p class="lbl catlbl">[ ${EN[k]} ]</p><h2 class="cat">${n}</h2><p class="catdesc">${DESC[k]}</p>`;
+    if(k==='theo'){h+=BIBLE.map(([t,gs])=>`<details class="bible"><summary>${t} · 자유 열람</summary><div class="bgrid">${gs.map(([g,l])=>`<div class="bgroup"><p>${g} <small>${l.split(' ').length}권</small></p>${l.split(' ').map(x=>`<span>${x}</span>`).join('')}</div>`).join('')}</div></details>`).join('');continue}
+    const list=CAT.filter(b=>b.cat===k),subs=[...new Set(list.map(b=>b.sub))];
+    for(const s of subs){if(s)h+=`<h3 class="sub">${s}</h3>`;h+=`<div class="grid">${list.filter(b=>b.sub===s).map(b=>card(b,idx++)).join('')}</div>`}
+  }
+  $('shelves').innerHTML=h;
+}
+
+/* ---------- lock ---------- */
+let lockId=null;
+async function sha(t){const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function askLock(id,after){lockId=id;lockAfter=after;const b=CAT.find(x=>x.id===id);$('lockName').textContent=`《${b.title}》`;$('pwIn').value='';$('pwErr').textContent='';$('lockDlg').showModal();$('pwIn').focus()}
+let lockAfter=false;
+$('lockForm').addEventListener('submit',async e=>{e.preventDefault();const b=CAT.find(x=>x.id===lockId);const v=$('pwIn').value.trim();
+  if(!v){$('pwErr').textContent='비밀번호를 입력해 주세요.';return}
+  let ok=false;try{ok=(await sha(`classics:${b.id}:${v}`))===b.lock}catch(err){$('pwErr').textContent='이 브라우저에서는 잠금을 확인할 수 없어요.';return}
+  if(!ok){$('pwErr').textContent='비밀번호가 맞지 않아요. 다시 확인해 주세요.';$('pwIn').select();return}
+  unlocked[b.id]=1;save('unlocked',unlocked);$('lockDlg').close();toast('책이 열렸어요.');renderShelf();if(lockAfter)openBook(b.id)});
+
+/* ---------- reader ---------- */
+function openBook(id){const b=CAT.find(x=>x.id===id);if(!b)return;if(!open(b)){askLock(id,true);return}
+  document.querySelectorAll('dialog[open]').forEach(d=>d.close());stopSpeak();st={book:id,view:'read',page:prog[id]||0,mode:'text'};if(location.hash!=='#book-'+id)location.hash='book-'+id;$('shelf').hidden=true;$('reader').hidden=false;renderReader();scrollTo(0,0)}
+function closeBook(){stopSpeak();st.book=null;$('reader').hidden=true;$('shelf').hidden=false;renderShelf();if(location.hash)history.replaceState(null,'',location.pathname+location.search)}
+function renderReader(){
+  const b=CAT.find(x=>x.id===st.book),c=CONTENT[b.id];
+  let h=`<div class="rhead"><button class="home" type="button" data-act="home" aria-label="서재로 돌아가기">⌂</button><div><strong>${esc(b.title)}</strong><span>${esc(b.author)}</span></div><span></span></div>
+  `;
+  if(st.view==='read'){
+    if(!c){h+=`<div class="empty"><p>이 책의 요약본은 지금 준비 중이에요.</p></div>`}
+    else{
+      const n=c.pages.length,p=c.pages[st.page];
+      h+=`<div class="bar"><button class="ib ${speaking?'on':''}" type="button" data-act="speak" aria-label="${speaking?'읽어주기 멈춤':'읽어주기'}" aria-pressed="${speaking}">${speaking?'❚❚':'▷'}</button>
+      <select data-act="rate" aria-label="낭독 속도">${[0.8,1,1.2,1.5].map(r=>`<option value="${r}" ${r==rate?'selected':''}>${r}배</option>`).join('')}</select>
+      <button class="ib" type="button" data-act="fs-" aria-label="글자 작게">−</button><span class="pct">${fs}%</span><button class="ib" type="button" data-act="fs+" aria-label="글자 크게">＋</button>
+      <span class="sp"></span><button class="ib ${st.mode==='pdf'?'on':''}" type="button" data-act="mode" aria-label="${st.mode==='pdf'?'텍스트 보기':'PDF 지면 보기'}" aria-pressed="${st.mode==='pdf'}">${st.mode==='pdf'?'Aа':'▤'}</button>${c.pdfUrl?`<a class="ib" href="${c.pdfUrl}" target="_blank" rel="noopener" aria-label="인쇄용 PDF 열기" style="width:auto;padding:0 10px;font:600 12px 'Plus Jakarta Sans',sans-serif;text-decoration:none">PDF</a>`:''}</div>`;
+      if(st.mode==='pdf'||p.table) h+=`<div class="reading"><img class="full" src="${p.full}" alt="${esc(b.title)} ${st.page+1}쪽 지면"></div>`;
+      else if(p.cover) h+=`<article class="reading cov" style="font-size:${fs}%"><h2>${esc(b.title)}</h2>${p.ill?`<img src="${p.ill}" alt="${esc(b.title)} 표지 삽화">`:''}${p.lines.map(l=>`<p>${esc(l)}</p>`).join('')}</article>`;
+      else h+=`<article class="reading" style="font-size:${fs}%"><h2>${esc(p.title)}</h2>${p.sub?`<p class="sub">${esc(p.sub)}</p>`:''}${p.ill?`<img src="${p.ill}" alt="삽화">`:''}${p.paras.map(t=>`<p>${esc(t)}</p>`).join('')}</article>`;
+      h+=`<div class="nav"><button type="button" data-act="first">⇤ 처음</button><button type="button" data-act="prev" ${st.page===0?'disabled':''}>← 이전</button><span>${st.page+1} / ${n}</span><button type="button" data-act="next" ${st.page>=n-1?'disabled':''}>${st.page>=n-1?'끝':'다음 →'}</button></div>`;
+      
+    }
+  } else h+=thinkHTML(b);
+  $('reader').innerHTML=h;
+}
+
+/* ---------- think ---------- */
+const qkey=id=>'notes-'+id;
+function notes(id){let n=load(qkey(id),null);if(!n){const d=(CONTENT[id]&&CONTENT[id].questions)||[];n={qs:d.slice(),ans:d.map(()=>'')}}return n}
+let editing=-1;
+function thinkHTML(b){const n=notes(b.id);
+  return `<div class="think"><h2>생각해 보기</h2><button class="ghost" type="button" data-act="v-read">⇤ 처음으로</button>
+  ${n.qs.length?'':'<p class="empty" style="padding:24px 0">아직 질문이 없어요. 아래에서 나만의 질문을 더해 보세요.</p>'}
+  ${n.qs.map((q,i)=>`<div class="q">${editing===i?`<label class="sr" for="qe${i}" style="font-size:14px;color:var(--muted)">질문 수정</label><input id="qe${i}" value="${esc(q)}" data-qedit="${i}">`:`<p id="ql${i}">${i+1}. ${esc(q)}</p>`}
+  <textarea id="qa-${b.id}-${i}" data-ans="${i}" aria-labelledby="ql${i}" placeholder="나의 생각을 적어 보세요.">${esc(n.ans[i])}</textarea>
+  <div class="qa">${editing===i?`<button type="button" data-act="qdone" data-i="${i}">수정 완료</button>`:`<button type="button" data-act="qedit" data-i="${i}">질문 수정</button>`}<button type="button" data-act="qdel" data-i="${i}">삭제</button></div></div>`).join('')}
+  <button class="ghost" type="button" data-act="qadd">＋ 질문 추가</button>
+  <div class="save"><button type="button" data-act="copy">복사하기</button><button type="button" data-act="word" class="dl">워드로 저장하기</button><small id="saved">✓ 자동 저장</small></div></div>`}
+function setNotes(id,n){if(!save(qkey(id),n))toast('이 브라우저에서는 저장할 수 없어요. 복사해 두세요.')}
+function bookText(b){const n=notes(b.id);return `《${b.title}》 ${b.author}\n\n`+n.qs.map((q,i)=>`${i+1}. ${q}\n${n.ans[i]||'(아직 적지 않음)'}`).join('\n\n')}
+function bookDoc(list){return `<html><head><meta charset="utf-8"><title>나의 대질문</title></head><body style="font-family:'Batang',serif">`+list.map(b=>{const n=notes(b.id);return `<h2>${esc(b.title)} <small>${esc(b.author)}</small></h2>`+n.qs.map((q,i)=>`<p><b>${i+1}. ${esc(q)}</b></p><p>${esc(n.ans[i]||'').replace(/\n/g,'<br>')}</p>`).join('')}).join('<hr>')+'</body></html>'}
+
+/* ---------- speech ---------- */
+let speaking=false,tts=null,utter=null;
+const synth=window.speechSynthesis;
+function pageText(){const c=CONTENT[st.book],p=c.pages[st.page];return p.cover?[CAT.find(x=>x.id===st.book).title,...p.lines].join('. '):[p.title,p.sub,...p.paras].filter(Boolean).join('\n')}
+function stopSpeak(){speaking=false;try{synth&&synth.cancel()}catch(e){}try{tts&&tts.stop()}catch(e){}}
+function speakPage(){
+  const text=pageText(),next=()=>{if(!speaking)return;const n=CONTENT[st.book].pages.length;if(st.page<n-1){st.page++;keep();renderReader();speakPage()}else{speaking=false;renderReader()}};
+  const ko=synth&&synth.getVoices().find(v=>/^ko/i.test(v.lang));
+  if(synth&&(ko||!tts)){utter=new SpeechSynthesisUtterance(text);utter.lang='ko-KR';if(ko)utter.voice=ko;utter.rate=rate;utter.onend=next;utter.onerror=()=>{speaking=false;renderReader()};synth.cancel();synth.speak(utter)}
+  else if(tts){tts.speak(text.slice(0,2000),{rate,language:'ko'}).then(next).catch(()=>{speaking=false;renderReader()})}
+  else{speaking=false;toast('이 브라우저에서는 읽어주기를 쓸 수 없어요.');renderReader()}
+}
+const keep=()=>{prog[st.book]=st.page;save('progress',prog)};
+
+/* ---------- downloads / copy ---------- */
+let dl=null;
+async function saveFile(filename,data,type){
+  if(dl){try{await dl.save({filename,data:new Blob([data],{type})});toast('저장했어요.');return true}catch(e){if(e&&e.code==='declined')return false}}
+  return false;
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('복사했어요.')}catch(e){toast('복사하지 못했어요. 글을 길게 눌러 직접 복사해 주세요.')}}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-open],[data-lock],[data-tab],[data-act],[data-close]');if(!t)return;
+  if(t.dataset.close!==undefined){t.closest('dialog').close();return}
+  if(t.dataset.tab){tab=t.dataset.tab;renderShelf();return}
+  if(t.dataset.lock){askLock(+t.dataset.lock,false);return}
+  if(t.dataset.open){openBook(+t.dataset.open);return}
+  const a=t.dataset.act,c=CONTENT[st.book],b=CAT.find(x=>x.id===st.book),i=+t.dataset.i;
+  if(a==='home')return closeBook();
+  if(a==='v-read'){stopSpeak();editing=-1;st.view='read';if(t.textContent.includes('처음'))st.page=0}
+  if(a==='v-think'){}
+  if(a==='speak'){if(speaking)stopSpeak();else{speaking=true;speakPage()}}
+  if(a==='fs-'||a==='fs+'){fs=Math.max(80,Math.min(180,fs+(a==='fs+'?10:-10)));save('font',fs)}
+  if(a==='mode')st.mode=st.mode==='pdf'?'text':'pdf';
+  if(a==='first'||a==='prev'||a==='next'){stopSpeak();st.page=a==='first'?0:Math.max(0,Math.min(c.pages.length-1,st.page+(a==='next'?1:-1)));keep();renderReader();($('reader')||document.body).scrollIntoView({block:'start'});return}
+  if(a==='qedit'){editing=i}
+  if(a==='qdone'){const n=notes(b.id),v=document.querySelector(`[data-qedit="${i}"]`).value.trim();if(v)n.qs[i]=v;setNotes(b.id,n);editing=-1}
+  if(a==='qdel'){const n=notes(b.id);if(t.dataset.sure){n.qs.splice(i,1);n.ans.splice(i,1);setNotes(b.id,n);editing=-1}else{t.dataset.sure=1;t.textContent='정말 삭제할까요?';return}}
+  if(a==='qadd'){const n=notes(b.id);n.qs.push('새 질문');n.ans.push('');setNotes(b.id,n);editing=n.qs.length-1;renderReader();const el=document.querySelector(`[data-qedit="${editing}"]`);el&&(el.focus(),el.select());return}
+  if(a==='copy')return copy(bookText(b));
+  if(a==='word'){if(!(await saveFile(`${b.title}_생각해보기.doc`,bookDoc([b]),'application/msword')))copy(bookText(b));return}
+  if(a==='rate')return;
+  renderReader();
+});
+document.addEventListener('change',e=>{if(e.target.dataset.act==='rate'){rate=+e.target.value;save('rate',rate);if(speaking){try{tts&&tts.setRate(rate)}catch(x){}if(synth&&utter){stopSpeak();speaking=true;speakPage()}}}});
+let saveT;
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.ans===undefined)return;const n=notes(st.book);n.ans[+el.dataset.ans]=el.value;clearTimeout(saveT);const s=$('saved');s&&(s.textContent='저장 중…');saveT=setTimeout(()=>{setNotes(st.book,n);s&&(s.textContent='✓ 자동 저장')},400)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.qedit!==undefined){e.preventDefault();document.querySelector(`[data-act="qdone"][data-i="${e.target.dataset.qedit}"]`).click()}});
+$('guideBtn').onclick=()=>$('guideDlg').showModal();
+function allNotes(){return CAT.filter(b=>{const n=load(qkey(b.id),null);return n&&n.ans.some(a=>a&&a.trim())})}
+$('mineBtn').onclick=()=>{const L=allNotes();$('mineList').innerHTML=L.length?L.map(b=>{const n=notes(b.id);return `<div class="mine-book"><h3>${esc(b.title)}</h3>${n.qs.map((q,i)=>n.ans[i]?`<p>${i+1}. ${esc(q)}</p><p class="a">${esc(n.ans[i])}</p>`:'').join('')}</div>`}).join(''):'<p class="empty" style="padding:24px 0">아직 적은 답이 없어요. 책을 읽고 ‘생각해 보기’에 답을 적어 보세요.</p>';$('mineDlg').showModal()};
+$('mineCopy').onclick=()=>copy(allNotes().map(bookText).join('\n\n────────\n\n')||'아직 적은 답이 없어요.');
+$('mineWord').onclick=async()=>{const L=allNotes();if(!(await saveFile('나의_대질문_모음.doc',bookDoc(L),'application/msword')))copy(L.map(bookText).join('\n\n'))};
+function dump(){const o={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith(K))o[k]=localStorage.getItem(k)}}catch(e){}return JSON.stringify({app:'classics-library',v:1,at:new Date().toLocaleString('ko-KR'),data:o},null,1)}
+$('backupBtn').onclick=async()=>{const d=new Date(),n=`고전의서재_백업_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;if(!(await saveFile(n,dump(),'application/json'))){copy(dump());toast('파일로 저장할 수 없어 백업 내용을 복사했어요. 메모장에 붙여 넣어 보관하세요.')}};
+$('restoreInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='classics-library')throw 0;for(const[k,v]of Object.entries(j.data||{}))if(k.startsWith(K))localStorage.setItem(k,v);unlocked=load('unlocked',{});prog=load('progress',{});renderShelf();toast('백업을 복원했어요.')}catch(x){toast('고전의 서재 백업 파일이 아니에요.')}e.target.value=''};
+function route(){const m=location.hash.match(/^#book-(\d+)$/);if(m&&CAT.length){const id=+m[1];if(st.book!==id)openBook(id)}else if(st.book)closeBook()}
+addEventListener('hashchange',route);
+addEventListener('claude:export',e=>e.detail.setRows('#shelves',CAT.map(b=>({'서가':CATS.find(c=>c[0]===b.cat)[1],'분류':b.sub,'제목':b.title,'저자':b.author,'열람':b.lock?(unlocked[b.id]?'열림':'잠김'):'자유 열람'}))));
+
+/* ---------- boot ---------- */
+renderShelf();
+Promise.all([fetch('catalog.json').then(r=>r.json()),fetch('content.json').then(r=>r.json())]).then(([cat,con])=>{CAT=cat;CONTENT=con;renderShelf();route()}).catch(()=>{$('shelves').innerHTML='<p class="empty">서재를 불러오지 못했어요. 새로고침해 주세요.</p>'});
+if(window.claude){claude.use('downloads').then(d=>{dl=d}).catch(()=>{});claude.use('tts').then(t=>{tts=t}).catch(()=>{})}
+}
+</script>
+</body>
+</html>
